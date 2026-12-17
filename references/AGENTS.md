@@ -9,6 +9,13 @@
 
 This directory is the Layer-2 bounded context for technical documentation in `@tupynambalucas-dev/omnichannel`, organized strictly around the four Diátaxis quadrants.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm typecheck
+pnpm build
+```
+
 ## Directory Layout
 
 - [README.md](./README.md): Master Diátaxis index and quadrant navigation matrix.
