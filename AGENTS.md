@@ -2,6 +2,14 @@
 
 This document is the Layer-1 context router for AI agents operating inside the `tupynambalucas-dev/omnichannel` enterprise multi-tenant omnichannel messaging repository.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/omnichannel typecheck
+pnpm --filter @tupynambalucas-dev/omnichannel test
+pnpm --filter @tupynambalucas-dev/omnichannel build
+```
+
 ## Directory Layout
 
 - [README.md](./README.md): Primary developer documentation, architecture overview, and pipeline runbook.
@@ -43,8 +51,8 @@ This document is the Layer-1 context router for AI agents operating inside the `
 
 ## Required Skills
 
-- **`monorepo-architect`**: Active when modifying `pnpm-workspace.yaml`, `package.json`, `turbo.json`, or `tsconfig*.json`.
+- **`pnpm-workspace-architect`**: Active when modifying `pnpm-workspace.yaml`, `package.json`, `turbo.json`, or `tsconfig*.json`.
 - **`router-architect`**: Active when creating or updating any `AGENTS.md` file within the 3-layer ceiling.
 - **`readme-architect`**: Active when creating or updating any `README.md` file.
 - **`docusaurus-architect` / `docusaurus-mdx-architect` / `docusaurus-auditor`**: Active when maintaining Diátaxis documentation in `references/`.
-- **`github-standards-architect` / `github-flow-operator`**: Active when maintaining `.github/` workflows, staging changes, signing commits, or opening pull requests.
+- **`github-repo-architect` / `github-flow-operator`**: Active when maintaining `.github/` workflows, staging changes, signing commits, or opening pull requests.

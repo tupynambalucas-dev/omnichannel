@@ -9,6 +9,14 @@
 
 Stateless Fastify v5 HTTP gateway, polymorphic Meta Graph channel compiler, deterministic FSM workflow engine, and BullMQ worker runtime for `@tupynambalucas-dev/omnichannel`.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/omnichannel-api typecheck
+pnpm --filter @tupynambalucas-dev/omnichannel-api test
+pnpm --filter @tupynambalucas-dev/omnichannel-api build
+```
+
 ## Directory Layout
 
 - [README.md](./README.md): Service configuration, HTTP endpoints, environment variables, testing, and runbook.
@@ -50,7 +58,7 @@ Stateless Fastify v5 HTTP gateway, polymorphic Meta Graph channel compiler, dete
 
 ## Required Skills
 
-- **`monorepo-architect`**: Active when modifying `package.json` or `tsconfig.json`.
+- **`pnpm-workspace-architect`**: Active when modifying `package.json` or `tsconfig.json`.
 - **`documentation-researcher`**: Active when verifying Fastify v5, BullMQ v6, `pg`, or `ioredis` APIs.
 - **`infisical-vault-operator`**: Active when configuring runtime secret injection.
 - **`readme-architect` / `router-architect`**: Active when updating `api/README.md` or `api/AGENTS.md`.

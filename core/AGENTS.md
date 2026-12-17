@@ -9,6 +9,13 @@
 
 Pure, runtime-agnostic TypeScript contract library housing Zod v4 schemas, channel limits, UUIDv7 generators, input validators, and Finite State Machine (FSM) workflow definitions shared across the omnichannel monorepo.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/omnichannel-core typecheck
+pnpm --filter @tupynambalucas-dev/omnichannel-core build
+```
+
 ## Directory Layout
 
 - [README.md](./README.md): Package overview, exported contracts catalog, workflow catalog, and build commands.
@@ -43,6 +50,6 @@ Pure, runtime-agnostic TypeScript contract library housing Zod v4 schemas, chann
 
 ## Required Skills
 
-- **`monorepo-architect`**: Active when modifying `package.json` or `tsconfig.json`.
+- **`pnpm-workspace-architect`**: Active when modifying `package.json` or `tsconfig.json`.
 - **`documentation-researcher`**: Active when verifying Zod v4 schema APIs via Context7.
 - **`readme-architect` / `router-architect`**: Active when updating `core/README.md` or `core/AGENTS.md`.
