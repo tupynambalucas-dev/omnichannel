@@ -45,7 +45,7 @@ flowchart LR
 omnichannel/
 ├── .agents/                  # Enterprise Agent Mesh plugin bindings (plugins.json) & local plans
 ├── .github/                  # CODEOWNERS, Dependabot, composite actions, and CI workflows
-├── .husky/                   # Git pre-commit hook running lint-staged
+├── lefthook.yml              # Git hooks managed via Lefthook
 ├── .vscode/                  # Workspace tasks, settings, and recommended extensions
 ├── core/                     # @tupynambalucas-dev/omnichannel-core (Zod v4 schemas & FSM contracts)
 ├── api/                      # @tupynambalucas-dev/omnichannel-api (Fastify v5 gateway & BullMQ workers)
