@@ -1,0 +1,6 @@
+version: 1
+general: {}
+secrets-management:
+  project-id: 6cbf0c86-9928-43c4-ae4e-58d24d39ce9b
+  environment: dev
+  secret-path: /commercial/omnichannel
