@@ -1,5 +1,5 @@
 # cliff.toml - git-cliff configuration for tupynambalucas-dev/omnichannel
-# Authoritative Keep a Changelog + Docusaurus Format Specification
+# Keep a Changelog 1.1.0 + Conventional Commits v1.0.0 (unified org standard)
 
 [remote.github]
 owner = "tupynambalucas-dev"
@@ -7,36 +7,52 @@ repo = "omnichannel"
 
 [changelog]
 header = """
-# Changelog - @tupynambalucas-dev/omnichannel
+# Changelog
 
-<!-- changelog-start -->
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 """
 body = """
+{%- macro remote_url() -%}
+  https://github.com/{{ remote.github.owner }}/{{ remote.github.repo }}
+{%- endmacro -%}
 {% if version %}\
-    ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+    {% if previous.version %}\
+        ## [{{ version | trim_start_matches(pat="v") }}]({{ self::remote_url() }}/compare/{{ previous.version }}...{{ version }}) ({{ timestamp | date(format="%Y-%m-%d") }})
+    {% else %}\
+        ## [{{ version | trim_start_matches(pat="v") }}] ({{ timestamp | date(format="%Y-%m-%d") }})
+    {% endif %}\
 {% else %}\
     ## [Unreleased]
 {% endif %}\
 {% for group, commits in commits | group_by(attribute="group") %}
-    ### {{ group }}
+    ### {{ group | striptags | trim }}
+
     {% for commit in commits %}
-        {%- set raw_first = commit.raw_message | split(pat="\n") | first | trim -%}
+        {%- set first_line = commit.message | split(pat="\n") | first | trim -%}
         {%- if commit.remote.pr_number -%}
-            {%- set clean_msg = raw_first | replace(from=" (#" ~ commit.remote.pr_number ~ ")", to="") -%}
-        - [#{{ commit.remote.pr_number }}](https://github.com/tupynambalucas-dev/omnichannel/pull/{{ commit.remote.pr_number }}) {{ clean_msg }}{% if commit.remote.username %} ([@{{ commit.remote.username }}](https://github.com/{{ commit.remote.username }})){% endif %}
+            {%- set clean_msg = first_line | replace(from=" (#" ~ commit.remote.pr_number ~ ")", to="") -%}
         {%- else -%}
-        - [{{ commit.id | truncate(length=7, end="") }}](https://github.com/tupynambalucas-dev/omnichannel/commit/{{ commit.id }}) {{ raw_first }}{% if commit.remote.username %} ([@{{ commit.remote.username }}](https://github.com/{{ commit.remote.username }})){% endif %}
-        {%- endif %}
+            {%- set clean_msg = first_line -%}
+        {%- endif -%}
+        * {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ clean_msg }}\
+            {% if commit.remote.pr_author or commit.remote.username %} (@{{ commit.remote.pr_author | default(value=commit.remote.username) }}){% endif %}\
+            {% if commit.remote.pr_number %} ([#{{ commit.remote.pr_number }}]({{ self::remote_url() }}/pull/{{ commit.remote.pr_number }})){% endif %} \
+            ([{{ commit.id | truncate(length=7, end="") }}]({{ self::remote_url() }}/commit/{{ commit.id }}))
     {% endfor %}
 {% endfor -%}
-{%- set committers = commits | filter(attribute="remote.username") | group_by(attribute="remote.username") -%}
-{%- if committers | length > 0 %}
+{%- if github is defined and github.contributors -%}
+    {%- set first_timers = github.contributors | filter(attribute="is_first_time", value=true) -%}
+    {%- if first_timers | length > 0 %}
 
-### Committers: {{ committers | length }}
-{% for username, user_commits in committers %}
-{%- set last_commit = user_commits | last -%}
-- {{ last_commit.author.name }} ([@{{ username }}](https://github.com/{{ username }}))
-{% endfor -%}
+    ### New Contributors
+    {% for contributor in first_timers %}
+        * @{{ contributor.username }} made their first contribution{% if contributor.pr_number %} in [#{{ contributor.pr_number }}]({{ self::remote_url() }}/pull/{{ contributor.pr_number }}){% endif %}
+    {% endfor -%}
+    {%- endif -%}
 {%- endif %}
 """
 trim = true
@@ -46,21 +62,18 @@ conventional_commits = true
 filter_unconventional = true
 split_commits = false
 commit_parsers = [
-    { message = "^feat", group = "Features & Capabilities" },
-    { message = "^fix", group = "Bug Fixes & Corrections" },
-    { message = "^perf", group = "Performance Optimizations" },
-    { message = "^refactor", group = "Refactoring & Internal Architecture" },
-    { message = "^docs", group = "Documentation & Specifications" },
-    { message = "^security", group = "Security & Vulnerability Patches" },
-    { message = "^revert", group = "Reverts & Rollbacks" },
-    { message = "^chore\\(deps.*\\)", group = "Dependencies" },
+    { message = "^feat", group = "<!-- 0 -->Features" },
+    { message = "^fix", group = "<!-- 1 -->Bug Fixes" },
+    { message = "^perf", group = "<!-- 2 -->Performance Improvements" },
+    { message = "^docs", group = "<!-- 3 -->Documentation" },
+    { message = "^refactor", group = "<!-- 4 -->Code Refactoring" },
+    { message = "^revert", group = "<!-- 5 -->Reverts" },
     { message = "^chore\\(release\\)", skip = true },
     { message = "^chore: release", skip = true },
-    { message = "^(chore|build|ci|test)", group = "Maintenance" },
-    { message = "^style", skip = true },
+    { message = "^(chore|build|ci|test|style)", skip = true },
 ]
-protect_breaking_commits = false
+protect_breaking_commits = true
 filter_commits = false
 tag_pattern = "v[0-9].*"
 topo_order = false
-sort_commits = "oldest"
+sort_commits = "newest"

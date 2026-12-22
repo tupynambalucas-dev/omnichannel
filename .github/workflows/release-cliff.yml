@@ -1,0 +1,15 @@
+name: release-cliff
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-cliff:
+    uses: tupynambalucas-dev/.github/.github/workflows/reusable-release-cliff.yml@main
+    secrets: inherit
