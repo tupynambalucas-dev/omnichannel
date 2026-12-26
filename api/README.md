@@ -1,16 +1,16 @@
-# `@tupynambalucas-dev/omnichannel-api`
+# Omnichannel API (`@tupynambalucas-dev/omnichannel-api`)
 
 Stateless Fastify v5 unified webhook gateway, polymorphic WhatsApp/Instagram outbound compiler, and BullMQ-backed deterministic Finite State Machine (FSM) engine.
 
 ---
 
-## Overview
+## 1. Overview
 
 `@tupynambalucas-dev/omnichannel-api` exposes the unified `/webhooks/meta` edge for WhatsApp Cloud API and Instagram Messaging API alongside multi-tenant onboarding and workflow publication endpoints under `/api/v1/tenants`. It operates natively against cloud-hosted PostgreSQL, dual-role TLS Redis, and optional MongoDB Atlas without requiring local Docker containers, and falls back automatically to deterministic in-memory stores when cloud URLs are omitted in development.
 
 ---
 
-## HTTP Endpoints
+## 2. HTTP Endpoints
 
 | Method | Path                                                   | Status | Description                                                                                                                   |
 | :----- | :----------------------------------------------------- | :----: | :---------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ Stateless Fastify v5 unified webhook gateway, polymorphic WhatsApp/Instagram out
 
 ---
 
-## Configuration
+## 3. Configuration
 
 | Variable                           | Required   | Default                                       | Description                                                                                                      |
 | :--------------------------------- | :--------- | :-------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ Stateless Fastify v5 unified webhook gateway, polymorphic WhatsApp/Instagram out
 
 ---
 
-## Building, Running, and Testing
+## 4. Building, Running, and Testing
 
 ```bash
 # Development server with file watcher (loads ../.env if present)
@@ -83,7 +83,7 @@ pnpm --filter @tupynambalucas-dev/omnichannel-api lint
 
 ---
 
-## Navigation
+## 5. Navigation
 
 - Parent Workspace: [Omnichannel Monorepo Root](../README.md)
 - Shared Contracts: [`@tupynambalucas-dev/omnichannel-core`](../core/README.md)
