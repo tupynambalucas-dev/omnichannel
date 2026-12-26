@@ -1,16 +1,16 @@
-# `@tupynambalucas-dev/omnichannel-core`
+# Omnichannel Core (`@tupynambalucas-dev/omnichannel-core`)
 
 Shared Zod v4 domain contracts, canonical webhook normalization schemas, channel-neutral UI component descriptors, deterministic FSM workflow definitions, and pure validation utilities for `@tupynambalucas-dev/omnichannel`.
 
 ---
 
-## Overview
+## 1. Overview
 
 `@tupynambalucas-dev/omnichannel-core` establishes a strict, zero-IO boundary between provider-specific webhook wire formats and internal workflow execution. Every inbound webhook message, outbound UI block, tenant channel binding, and FSM state checkpoint is validated through this package's schemas.
 
 ---
 
-## Exported Modules Catalog
+## 2. Exported Modules Catalog
 
 | Module                                          | Primary Exports                                                                                                                                       | Responsibility                                                                                            |
 | :---------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
@@ -27,7 +27,7 @@ Shared Zod v4 domain contracts, canonical webhook normalization schemas, channel
 
 ---
 
-## Canonical Workflow Definitions (`src/workflows/`)
+## 3. Canonical Workflow Definitions (`src/workflows/`)
 
 Both exported workflow builders validate their return payloads at runtime via `WorkflowDefinitionSchema.parse()` and route interactive transitions strictly on immutable `payloadId` identifiers:
 
@@ -38,7 +38,7 @@ Both exported workflow builders validate their return payloads at runtime via `W
 
 ---
 
-## Building and Running
+## 4. Building and Running
 
 ```bash
 # Compile TypeScript declarations and JavaScript output to dist/
@@ -53,7 +53,7 @@ pnpm --filter @tupynambalucas-dev/omnichannel-core lint
 
 ---
 
-## Navigation
+## 5. Navigation
 
 - Parent Workspace: [Omnichannel Monorepo Root](../README.md)
 - Sibling Service: [`@tupynambalucas-dev/omnichannel-api`](../api/README.md)

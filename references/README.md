@@ -1,4 +1,4 @@
-# Omnichannel Engineering Reference Hub (Diátaxis)
+# Omnichannel Engineering Reference Hub (`omnichannel/references`)
 
 Authoritative architectural specifications, onboarding tutorials, operational runbooks, and protocol references for `@tupynambalucas-dev/omnichannel`.
 
@@ -63,7 +63,7 @@ Architectural rationale, concurrency trade-offs, security models, and Meta compl
 
 ---
 
-## Navigation
+## 5. Navigation
 
 - Local Agent Context Router: [references/AGENTS.md](./AGENTS.md)
 - Parent Workspace: [Omnichannel Monorepo Root](../README.md)
